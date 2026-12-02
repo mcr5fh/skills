@@ -7,9 +7,9 @@ Agent skills from LekkerLabs consulting work. They work in Claude Code, Codex, G
 | Skill | What it does |
 |---|---|
 | [aws-cost-review](skills/aws-cost-review/SKILL.md) | Reviews an AWS bill against what the product actually needs. Pulls Cost Explorer data read-only, finds the run rate, sizes a target bill per environment, and writes a ranked list of savings with evidence. |
-| [aws-cost-dashboard](skills/aws-cost-dashboard/SKILL.md) | Builds a local, interactive cost explorer across accounts from the same snapshot: treemap drill-downs, a network topology from data-transfer charges, stage vs prod, all deep-linkable. |
+| [aws-cost-dashboard](skills/aws-cost-dashboard/SKILL.md) | Builds a local, interactive cost explorer across accounts from the same snapshot: treemap drill-downs, a network topology from data-transfer charges, staging vs prod, all deep-linkable. |
 
-Agents without skill support can use the [dashboard prompt](docs/prompts/aws-cost-dashboard.md) instead.
+Agents without skill support can paste the prompt version instead: [review prompt](skills/aws-cost-review/prompt.md), [dashboard prompt](skills/aws-cost-dashboard/prompt.md).
 
 ### aws-cost-review
 
@@ -28,7 +28,7 @@ Agents without skill support can use the [dashboard prompt](docs/prompts/aws-cos
 
 ### aws-cost-dashboard
 
-**When to reach for it:** you want to see your AWS spend across accounts more interactively than the Cost Explorer console allows: drill down from account to usage type, see which network fixtures cost money and what they carry, or put stage next to prod.
+**When to reach for it:** you want to see your AWS spend across accounts more interactively than the Cost Explorer console allows: drill down from account to usage type, see which network fixtures cost money and what they carry, or put staging next to prod.
 
 **What you get:** a static web app (by default Vite + React + TypeScript with ECharts) that loads a snapshot file and never calls AWS itself. Every view is in the URL, so you can share links or put them in reports.
 

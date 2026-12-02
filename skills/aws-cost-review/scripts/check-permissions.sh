@@ -80,7 +80,7 @@ TP=(--time-period "Start=$START,End=$END")
 # --- Cost data ---
 probe ce:GetCostAndUsage "Core spend breakdown" \
   ce get-cost-and-usage ${BV_ARGS[@]+"${BV_ARGS[@]}"} "${TP[@]}" --granularity MONTHLY --metrics UnblendedCost
-probe ce:GetCostAndUsage-by-account "Per-account (dev/stage/prod) split" \
+probe ce:GetCostAndUsage-by-account "Per-account (dev/staging/prod) split" \
   ce get-cost-and-usage ${BV_ARGS[@]+"${BV_ARGS[@]}"} "${TP[@]}" --granularity MONTHLY --metrics UnblendedCost \
   --group-by Type=DIMENSION,Key=LINKED_ACCOUNT
 probe ce:GetCostAndUsageWithResources "Per-resource cost (last 14d)" \

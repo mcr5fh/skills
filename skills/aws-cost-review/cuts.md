@@ -47,10 +47,10 @@ runrate() { # runrate FROM TO GROUP_FIELD [jq select expression]
     | \"\(if \$by == \"account\" then (\$acc[0][.key] // .key) else .key end)\t$\(.per30 | round)/30d\tqty \(.qty | round)\"" "$D/daily.jsonl"
 }
 
-runrate 2026-11-05 2026-12-01 service
-runrate 2026-11-05 2026-12-01 account
-runrate 2026-11-05 2026-12-01 usageType '.service == "Amazon Relational Database Service"'
-runrate 2026-11-05 2026-12-01 account '.service == "AmazonCloudWatch"'
+runrate 2026-11-01 2026-11-29 service
+runrate 2026-11-01 2026-11-29 account
+runrate 2026-11-01 2026-11-29 usageType '.service == "Amazon Relational Database Service"'
+runrate 2026-11-01 2026-11-29 account '.service == "AmazonCloudWatch"'
 ```
 
 `qty` is only meaningful when the group is a single usage type (hours, GB, requests, metrics).
@@ -58,14 +58,14 @@ runrate 2026-11-05 2026-12-01 account '.service == "AmazonCloudWatch"'
 ## Before vs after a change
 
 ```bash
-runrate 2026-10-01 2026-11-03 service '.service == "AWS Lambda"'
-runrate 2026-11-05 2026-12-01 service '.service == "AWS Lambda"'
+runrate 2026-10-01 2026-11-01 account '.service == "Amazon Elastic Compute Cloud - Compute"'
+runrate 2026-11-01 2026-11-29 account '.service == "Amazon Elastic Compute Cloud - Compute"'
 ```
 
 ## Network fixtures vs bytes carried
 
 ```bash
-runrate 2026-11-05 2026-12-01 usageType '(.usageType | test("NatGateway|VpcEndpoint|PublicIPv4|DataTransfer-Regional|AWS-Out-Bytes|AWS-In-Bytes"))'
+runrate 2026-11-01 2026-11-29 usageType '(.usageType | test("NatGateway|VpcEndpoint|PublicIPv4|DataTransfer-Regional|AWS-Out-Bytes|AWS-In-Bytes"))'
 ```
 
 Compare the `-Hours` lines (fixed cost) with the `-Bytes` lines (what they carried). A fixture with dollars of hours and near-zero bytes is a removal candidate.
@@ -103,7 +103,7 @@ Only the last 14 days, one service per query. Costs one request per page.
 
 ```bash
 aws ce get-cost-and-usage-with-resources ${BV:+--billing-view-arn "$BV"} \
-  --time-period Start=2026-11-20,End=2026-12-01 --granularity DAILY --metrics UnblendedCost \
+  --time-period Start=2026-11-16,End=2026-11-29 --granularity DAILY --metrics UnblendedCost \
   --filter '{"Dimensions":{"Key":"SERVICE","Values":["Amazon Relational Database Service"]}}' \
   --group-by Type=DIMENSION,Key=RESOURCE_ID --output json \
   | jq -r '[.ResultsByTime[].Groups[] | {id: .Keys[0], cost: (.Metrics.UnblendedCost.Amount | tonumber)}]

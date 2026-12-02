@@ -5,46 +5,46 @@ Starting mockups to show the user and adjust. Numbers are placeholders.
 ## Global controls (every view, all in the URL)
 
 ```
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│ ◆ Cost explorer   Example Co · snapshot 2026-12-01     Last 60d ▾  Unblended ▾  Hide < $[5]│
-│  [ All accounts ]  prod  stage  dev  other(3)                □ tax  □ support  □ credits │
+┌──────────────────────────────────────────────────────────────────────────────────────────┐
+│ ◆ Cost explorer   Example Co · snapshot 2026-12-01     Last 60d ▾ Unblended ▾ Hide < $[5]│
+│  [ All accounts ]  prod  staging  dev  other(3)                □ tax  □ support □ credits│
 │  Overview   Explore   Year   Topology   Data transfer   Compare   Findings               │
-└────────────────────────────────────────────────────────────────────────────────────────┘
+└──────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-URL example: `?tab=explore&account=prod&levels=service,usageType,region&path=Amazon%20RDS&min=5`
+URL example: `?tab=explore&account=prod&levels=service,usageType,region&path=Amazon%20Relational%20Database%20Service&min=5`
 
 ## 1. Overview
 
 ```
-┌ All accounts · last 60 days ──────────────────────────────────────────────────────────┐
-│ ┌ Run rate ────┐ ┌ vs prior 30d ┐ ┌ Biggest account ┐ ┌ Services > $5 ┐                │
-│ │ $4,180 /30d  │ │  −38%  ▼     │ │ prod · 51%      │ │ 34            │                │
-│ └──────────────┘ └──────────────┘ └─────────────────┘ └───────────────┘                │
-│ Daily spend, stacked by [account ▾]                                                     │
-│ $250 ┤███▇▇▇▇▇▇▇▇█▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▅▃▃▃▃▃▃▃▃▃▃▃▃▃▃▃▃▃▃▃▃▃▃▃▃▃▃▃▃     ■ prod ■ stage ■ dev   │
-│      └ Oct 3 ─────────────────── Nov 3 ↓ step change ───────────── Dec 1                │
-│ ┌ Where it goes (treemap: account › service) ───┐ ┌ Biggest movers ──────────────────┐ │
-│ │┌ prod ────────────────┐┌ stage ────────────┐  │ │ Lambda       prod   −$1,520  ▼   │ │
-│ ││ RDS     │ OpenSearch ││ CloudWatch │ RDS  │  │ │ Security Hub stage  +$90     ▲   │ │
-│ │└──────────────────────┘└───────────────────┘  │ │ …                                │ │
-│ └── click a box → Explore ──────────────────────┘ └──────────────────────────────────┘ │
-└────────────────────────────────────────────────────────────────────────────────────────┘
+┌ All accounts · last 60 days ─────────────────────────────────────────────────────────────┐
+│ ┌ Run rate ────┐ ┌ vs prior 30d ┐ ┌ Biggest account ┐ ┌ Services > $5 ┐                  │
+│ │ $2,560 /30d  │ │  −22%  ▼     │ │ prod · 60%      │ │ 15            │                  │
+│ └──────────────┘ └──────────────┘ └─────────────────┘ └───────────────┘                  │
+│ Daily spend, stacked by [account ▾]                                ■ prod ■ staging ■ dev│
+│ $110 ┤▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▅▅▅▅▅▅▅▅▅▅▅▅▅▅▅▅▅▅▅▅▅▅▅▅▅▅▅▅▅▅                        │
+│      └ Oct 2 ──────────────────── Nov 1 ↓ step change ──────────── Nov 30                │
+│ ┌ Where it goes (treemap: account › service) ───┐ ┌ Biggest movers ───────────────────┐  │
+│ │┌ prod ─────────────────┐┌ staging ──────────┐ │ │ EC2 g5.xlarge  dev      −$723  ▼  │  │
+│ ││ RDS      │ Fargate    ││ CloudWatch │ RDS  │ │ │ GuardDuty      staging   +$12  ▲  │  │
+│ │└───────────────────────┘└───────────────────┘ │ │ …                                 │  │
+│ └── click a box → Explore ──────────────────────┘ └───────────────────────────────────┘  │
+└──────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
 ## 2. Explore
 
 ```
-┌ Explore ─────────────────────────────────────────────── levels: [service › account › usageType] ┐
-│ All › Amazon RDS › prod                                                                          │
-│ ┌ daily ────────────────────────────────────┐                                                    │
-│ │ $40 ┤▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆  │                                                    │
-│ └───────────────────────────────────────────┘                                                    │
-│ │ Usage type                          │ $/30d  │ share │ qty      │                              │
-│ │ ▸ USE2-Multi-AZUsage:db.r6g.xlarge  │ 640    │ 54%   │ 1,440 Hrs│                              │
-│ │ ▸ USE2-RDS:Proxy-…                  │ 210    │ 18%   │ …        │                              │
-│ │   12 small items                    │ 4.31   │       │          │                              │
-└──────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌ Explore ─────────────────────────────────────────── levels: [service › account › usageType] ┐
+│ All › Amazon RDS › prod                                                                     │
+│ ┌ daily ────────────────────────────────────┐                                               │
+│ │ $20 ┤▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆  │                                               │
+│ └───────────────────────────────────────────┘                                               │
+│ │ Usage type                          │ $/30d  │ share │ qty       │                        │
+│ │ ▸ USW2-InstanceUsage:db.r7g.large   │ 380    │ 78%   │ 1,440 Hrs │                        │
+│ │ ▸ USW2-Aurora:StorageIOUsage        │ 96     │ 20%   │ 480M IOs  │                        │
+│ │   1 small item                      │ 12     │       │           │                        │
+└─────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
 - Levels can be reordered. The breadcrumb is the state.
@@ -57,18 +57,19 @@ Twelve months stacked by account or service, plus first vs last month per servic
 ## 4. Topology
 
 ```
-┌ Topology · All accounts ───────────────────────────────── edge width = $ · dashed = cheap but busy ┐
-│  ┌ prod ─────────────────────────────┐          ┌ stage ───────────────────────────┐              │
-│  │ ┌ us-east-2 ─────────────────────┐│          │ ┌ us-east-2 ────────────────────┐│              │
-│  │ │ (Lambda)──►[NAT]──$61──────────┼┼──┐       │ │ (RDS) ⟲ $3   (OpenSearch)     ││              │
-│  │ │ [VPC endpoints] $58 · 0.3 GB   ││  │       │ │ [NAT] $33 · 0 GB              ││              │
-│  │ │ (RDS) ⟲ $2                     ││  ▼       │ └───────────────────────────────┘│              │
-│  │ └────────────────────────────────┘│ (( Internet ))                                             │
-│  └───────────────────────────────────┘                                                             │
-│ ┌ Selected: prod › us-east-2 › NAT ───────────────────────────────────────────────────────────────┐ │
-│ │ $61/30d · hours $33 · bytes $28 · 620 GB · top usage types                                       │ │
-│ └──────────────────────────────────────────────────────────────────────────────────────────────────┘ │
-└──────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌ Topology · All accounts ──────────────────────────── edge width = $ · dashed = hourly fees ┐
+│  ┌ prod ─────────────────────────────────┐        ┌ staging ────────────────────────┐      │
+│  │ ┌ us-west-2 ─────────────────────────┐│        │ ┌ us-west-2 ───────────────────┐│      │
+│  │ │ (Fargate)──►[NAT ×3]──$140─────────┼┼──┐     │ │ (Fargate)─►[NAT] $67 · 39 GB ││      │
+│  │ │ [VPC endpoints] $43 · 2 GB         ││  │     │ │ [VPC endpoints] $43 · 0 GB   ││      │
+│  │ │ (Aurora) ⟲ cross-AZ $9             ││  ▼     │ └──────────────────────────────┘│      │
+│  │ └──────────────┬─────────────────────┘│ (( Internet ))                                  │
+│  └────────────────┼──────────────────────┘                                                 │
+│                   └─► eu-west-1  $6 · 300 GB                                               │
+│ ┌ Selected: prod › us-west-2 › NAT gateway ────────────────────────────────────────┐       │
+│ │ $140/30d · hours $97 · bytes $41 · ≈900 GB · 3 gateways                           │      │
+│ └───────────────────────────────────────────────────────────────────────────────────┘      │
+└────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
 - Compute the layout in the model (deterministic positions), not with a force simulation, so screenshots are stable.
@@ -82,12 +83,13 @@ Flows from source service to transfer category (Sankey or stacked bars), an acco
 ## 6. Compare
 
 ```
-┌ Compare [ stage ▾ ] vs [ prod ▾ ] ───────────────────────────── stage = 84% of prod ─┐
-│ Service       prod    stage   ratio  ▕ stage as % of prod                             │
-│ CloudWatch    $402    $388    97%    ▕████████████████████                             │
-│ Config        $60     $170    283% ⚠ ▕██████████████████████████████████████████████   │
-│ RDS           $640    $410    64%    ▕█████████████                                    │
-└───────────────────────────────────────────────────────────────────────────────────────┘
+┌ Compare [ staging ▾ ] vs [ prod ▾ ] ──────────────────────── staging = 59% of prod ─┐
+│ Service       prod    staging  ratio  ▕ staging as % of prod                        │
+│ GuardDuty     $48     $72      150% ⚠ ▕██████████████████████████████████████       │
+│ ElastiCache   $150    $150     100% ⚠ ▕█████████████████████████                    │
+│ CloudWatch    $228    $212     93%    ▕███████████████████████                      │
+│ RDS           $490    $203     41%    ▕██████████                                   │
+└─────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
 Flag rows where the smaller environment spends more: they're usually quick wins.

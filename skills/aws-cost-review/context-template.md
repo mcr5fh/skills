@@ -22,7 +22,7 @@ Copy this to `cost-review/context.md` in your repo and fill in what you know. Th
 | Name | Environment | Notes |
 |---|---|---|
 | prod | prod | |
-| stage | stage | |
+| staging | staging | |
 | dev | dev | |
 | management | payer | |
 
@@ -32,7 +32,7 @@ Primary region: `<region>`
 
 Choices already made, so the agent doesn't re-propose them. Date each one.
 
-- <YYYY-MM-DD> Prod on 2 AZs; stage and dev on 1.
+- <YYYY-MM-DD> Prod on 2 AZs; staging and dev on 1.
 - <YYYY-MM-DD> Keep Security Hub in prod only.
 
 ## History

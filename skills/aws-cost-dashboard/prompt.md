@@ -12,7 +12,7 @@ I'd like a local UI for AWS cost analysis that uses the cost and usage data we h
 - have a configurable minimum-charge filter, because there are usually many tiny cross-region charges. Small rows should collapse into one "N small items" row so totals still add up;
 - keep every bit of view state in the URL, so any view can be deep-linked;
 - focus on the last 60 days (daily), with a separate tab for the last 12 months if the data is there;
-- compare two accounts side by side (stage vs prod), flagging where the smaller one spends more;
+- compare two accounts side by side (staging vs prod), flagging where the smaller one spends more;
 - keep colours consistent per account and per service across every chart, and keep labels readable on any fill.
 
 Start by taking a read-only snapshot of Cost Explorer data (per account: service × usage type, daily and monthly, with tax, support and credits kept separate), then build a static app over that file with fast charting libraries. Don't call AWS from the app. Never put real cost data in git, builds or tests: use a synthetic snapshot for tests.

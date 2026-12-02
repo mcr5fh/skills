@@ -17,32 +17,32 @@ Write findings to `cost-review/findings.md` (for people) and, optionally, `cost-
 # AWS cost review: <date>
 
 **Basis:** run rate <from>–<to> (<n> days), unblended, usage only, scaled to 30 days.
-Usage ≈$4,200/mo, plus support ≈$220 and tax ≈$80.
+Usage ≈$2,560/mo, plus support ≈$160 and tax ≈$95.
 
 ## Target
 
-≈$0.6–1.3k/mo for a product this size, down from ≈$4.5k/mo.
+≈$1.0–1.4k/mo for a product this size, down from ≈$2.8k/mo.
 
 | Option | Saves / mo | Bill afterwards |
 |---|---|---|
-| Prod on 1 AZ | $3,300–3,900 | ≈$0.6–1.2k |
-| Prod on 2 AZs | $3,200–3,800 | ≈$0.7–1.3k |
+| Prod on 1 AZ | $1,550–1,800 | ≈$1.0–1.3k |
+| Prod on 2 AZs | $1,400–1,650 | ≈$1.2–1.4k |
 
 ## What to look into, ranked
 
-### 1. Databases: saves $900–1,080/mo
-**Now:** $1,190/mo. Prod is a large Multi-AZ instance with a proxy; stage and dev have proxies too.
+### 1. Databases: saves $330–420/mo
+**Now:** $610/mo. Prod runs an Aurora writer and reader on db.r7g.large; staging runs the same class.
 **Why it's too big:** ...
 **Proposed:** ...
 **To confirm:** 30 days of CPU, memory and connections.
 **Confidence:** estimate.
-**Reproduce:** `runrate 2026-11-05 2026-12-01 usageType '.service == "Amazon Relational Database Service"'`
+**Reproduce:** `runrate 2026-11-01 2026-11-29 usageType '.service == "Amazon Relational Database Service"'`
 
 ### ...
 
 ## Already reduced
 
-- **Lambda provisioned concurrency:** $2,860 → $150/mo after the Nov 3–5 change. The client's saving.
+- **Dev GPU instance:** $720 → $0/mo after it was stopped on Nov 1. The client's saving.
 
 ## Questions for you
 
@@ -55,27 +55,27 @@ Usage ≈$4,200/mo, plus support ≈$220 and tax ≈$80.
 {
   "version": 1,
   "asOf": "2026-12-01",
-  "basis": "Run rate Nov 5–30, unblended, usage only, scaled to 30 days.",
+  "basis": "Run rate Nov 1–28, unblended, usage only, scaled to 30 days.",
   "items": [
     {
       "id": "databases",
-      "title": "Databases are sized for a much larger product",
+      "title": "Aurora runs a reader in prod and full-size instances in staging",
       "status": "open",
-      "inScope": 1190,
-      "saving": { "low": 900, "high": 1080 },
+      "inScope": 610,
+      "saving": { "low": 330, "high": 420 },
       "options": [
-        { "label": "1 AZ", "saving": { "low": 950, "high": 1080 }, "note": "Bill afterwards ≈$110–240/mo." },
-        { "label": "2 AZs", "saving": { "low": 900, "high": 1030 } }
+        { "label": "1 AZ", "saving": { "low": 370, "high": 420 }, "note": "Bill afterwards ≈$190–240/mo." },
+        { "label": "2 AZs", "saving": { "low": 330, "high": 380 }, "note": "Bill afterwards ≈$230–280/mo." }
       ],
       "effort": "medium",
       "confidence": "estimate",
       "summary": "One sentence.",
       "why": "The reasoning.",
-      "evidence": [{ "label": "prod RDS", "value": "$640 / mo", "detail": "large instance, Multi-AZ" }],
+      "evidence": [{ "label": "prod Aurora", "value": "$490 / mo", "detail": "2× db.r7g.large + I/O" }],
       "proposals": ["..."],
       "investigations": ["..."],
       "needs": ["cloudwatch:GetMetricData in prod"],
-      "commands": ["runrate 2026-11-05 2026-12-01 usageType '.service == \"Amazon Relational Database Service\"'"]
+      "commands": ["runrate 2026-11-01 2026-11-29 usageType '.service == \"Amazon Relational Database Service\"'"]
     }
   ]
 }

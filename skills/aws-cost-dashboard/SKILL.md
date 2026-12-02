@@ -1,13 +1,13 @@
 ---
 name: aws-cost-dashboard
-description: Build a local, interactive cost explorer for AWS spend across accounts, from a read-only Cost Explorer snapshot. Use when the user wants an AWS cost dashboard, a cross-account cost explorer, a treemap or drill-down of AWS spend, a data-transfer or network topology view from billing data, or to compare stage vs prod costs visually.
+description: Build a local, interactive cost explorer for AWS spend across accounts, from a read-only Cost Explorer snapshot. Use when the user wants an AWS cost dashboard, a cross-account cost explorer, a treemap or drill-down of AWS spend, a data-transfer or network topology view from billing data, or to compare staging (stage) vs prod costs visually.
 ---
 
 # AWS cost dashboard
 
 Build a static web app that loads one snapshot of Cost Explorer data and lets someone explore it: across all accounts or one, drill down to usage types, see what talks to what from data-transfer charges, and deep-link any view.
 
-It answers questions the AWS console makes slow: which account and service drive the bill, what changed and when, how stage compares to prod, and which network fixtures cost money while carrying nothing.
+It answers questions the AWS console makes slow: which account and service drive the bill, what changed and when, how staging compares to prod, and which network fixtures cost money while carrying nothing.
 
 Screenshots of a finished build (with made-up data) are in the repo's `docs/images/`.
 
@@ -21,7 +21,7 @@ Screenshots of a finished build (with made-up data) are in the repo's `docs/imag
 ## 1. Align on the design before writing code
 
 Ask the user, once, together:
-- which accounts matter, and what they're called (prod, stage, dev…);
+- which accounts matter, and what they're called (prod, staging, dev…);
 - the window: default the last 60 days daily, plus a 12-month view if the data is there;
 - the stack, if they have a preference. Default: Vite + React + TypeScript, static build, ECharts for charts, React Flow for the topology, zod to validate the snapshot;
 - their lint and design rules, if the repo has any.

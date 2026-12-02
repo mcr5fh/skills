@@ -13,16 +13,16 @@
 Example rows:
 
 ```json
-{"service":"Amazon Relational Database Service","usageType":"USE2-Multi-AZUsage:db.r6g.large","date":"2026-11-14","cost":10.94,"qty":48,"unit":"Hrs","account":"111111111111"}
-{"account":"111111111111","service":"AmazonCloudWatch","date":"2026-11-01","cost":402.17}
-{"account":"111111111111","recordType":"Tax","date":"2026-11-01","cost":41.20}
+{"service":"Amazon Relational Database Service","usageType":"USW2-InstanceUsage:db.r7g.large","date":"2026-11-14","cost":12.67,"qty":48,"unit":"Hrs","account":"111111111111"}
+{"account":"111111111111","service":"AmazonCloudWatch","date":"2026-11-01","cost":228.40}
+{"account":"111111111111","recordType":"Tax","date":"2026-11-01","cost":93.10}
 ```
 
 ## Loading it in the app
 
 - Validate on load (zod or similar) and show a clear error screen if the shape is wrong.
 - **Dictionary-encode** for size: replace repeated strings (accounts, services, usage types) with indices. 40k rows encode to well under 2 MB of JSON, small enough to aggregate in memory. A database in the browser (DuckDB-WASM, SQLite) only adds load time at this size.
-- **Account names:** use `accounts.json`, then let a config file override names (duplicates are common, e.g. two accounts both called "stage").
+- **Account names:** use `accounts.json`, then let a config file override names (duplicates are common, e.g. two accounts both called "staging").
 - **Serve the snapshot from outside the repo:** a small dev-server plugin that reads the path from an environment variable on every request and triggers a reload when the file changes.
 
 ## Classifying usage types into network categories

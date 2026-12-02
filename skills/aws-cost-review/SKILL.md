@@ -20,7 +20,7 @@ Look for `cost-review/context.md` in the repo. If it exists, read it first: it h
 
 If it doesn't exist, create it from [context-template.md](context-template.md). Ask the user only what you can't find out yourself, and ask it once, together:
 - roughly how many users, and peak traffic;
-- which accounts are prod, stage and dev;
+- which accounts are prod, staging and dev;
 - any compliance framework (SOC 2, PCI, HIPAA) that forces services to stay on;
 - any recent changes they already made to cut costs.
 
@@ -54,12 +54,12 @@ Plot or print daily totals per service before ranking anything. Look for **step 
 
 Trimming line items finds 20–30%. Asking "what does a product with N users actually need?" usually finds far more at an early-stage company. Do that first.
 
-1. **Set a target bill per environment** (prod, stage, dev) from the real workload: users, requests per day, data size. A product with under a few hundred users rarely needs more than one small database, one small search node if any, and a handful of alarms.
+1. **Set a target bill per environment** (prod, staging, dev) from the real workload: users, requests per day, data size. A product with under a few hundred users rarely needs more than one small database, one small search node if any, and a handful of alarms.
 2. **List the levers that get there.** One lever per service, covering every account, so the savings don't overlap and can be added up.
 3. **Lay out real options side by side** where there's a trade-off, for example 1 vs 2 availability zones, with the cost and the failure mode of each.
 
 **Signs of over-provisioning visible in billing data alone:**
-- stage costing 70% or more of prod;
+- staging costing 70% or more of prod;
 - Multi-AZ databases, RDS Proxy or dedicated OpenSearch master nodes at low traffic;
 - hundreds or thousands of CloudWatch alarms per environment;
 - more custom metrics in non-prod than in prod;
@@ -88,7 +88,7 @@ If CloudWatch read access is available, confirm each sizing lever before calling
 ## 7. Write the findings
 
 Use [findings-format.md](findings-format.md). Every amount must be:
-- labelled as a **saving** ("Saves $900–1,080/mo") or as the **bill afterwards** ("Bill afterwards ≈$0.7–1.3k/mo"), never a bare number;
+- labelled as a **saving** ("Saves $330–420/mo") or as the **bill afterwards** ("Bill afterwards ≈$1.0–1.4k/mo"), never a bare number;
 - given with its basis: window, unblended vs amortized, usage only or including tax and support, scaled to 30 days;
 - a range while it's an estimate;
 - backed by the command that reproduces it.

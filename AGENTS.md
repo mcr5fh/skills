@@ -6,6 +6,7 @@ Agent skills in the open [Agent Skills](https://agentskills.io) format, so they 
 
 - One folder per skill, flat: `skills/<name>/SKILL.md`. No bucket folders: Gemini needs the flat layout, and Codex drops symlinks on install.
 - Supporting files sit beside the `SKILL.md` that owns them. No links across skill folders.
+- Each skill has a `prompt.md`: the same method as a paste-able prompt, for agents without skill support. Keep it in sync with `SKILL.md`.
 - `skills/<name>/agents/openai.yaml` holds Codex picker metadata (`display_name`, `short_description`).
 - Every shipped skill is listed in `.claude-plugin/plugin.json` (`skills` array) and in `README.md`. Claude Code, Codex and Copilot all read `.claude-plugin/`.
 
