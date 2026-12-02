@@ -1,0 +1,4 @@
+.DS_Store
+# Cost data pulled while testing a skill. Never commit it.
+cost-review-data/
+*.jsonl

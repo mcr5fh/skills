@@ -1,0 +1,20 @@
+{
+  "name": "lekkerlabs",
+  "owner": {
+    "name": "LekkerLabs"
+  },
+  "description": "LekkerLabs agent skills.",
+  "plugins": [
+    {
+      "name": "lekkerlabs-skills",
+      "source": "./",
+      "description": "AWS cost reviews sized to the product, and an interactive cross-account cost explorer. Read-only by design.",
+      "category": "productivity",
+      "keywords": [
+        "aws",
+        "cost",
+        "finops"
+      ]
+    }
+  ]
+}

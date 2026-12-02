@@ -1,0 +1,22 @@
+{
+  "name": "lekkerlabs-skills",
+  "version": "0.1.0",
+  "description": "LekkerLabs agent skills: AWS cost reviews sized to the product and an interactive cross-account cost explorer, read-only by design.",
+  "author": {
+    "name": "LekkerLabs"
+  },
+  "repository": "https://github.com/mcr5fh/skills",
+  "license": "MIT",
+  "keywords": [
+    "aws",
+    "cost",
+    "finops",
+    "cost-explorer",
+    "right-sizing",
+    "dashboard"
+  ],
+  "skills": [
+    "./skills/aws-cost-review",
+    "./skills/aws-cost-dashboard"
+  ]
+}

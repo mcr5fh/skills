@@ -1,0 +1,3 @@
+interface:
+  display_name: "AWS cost review"
+  short_description: "Size an AWS bill to the product, read-only"
