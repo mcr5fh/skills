@@ -1,6 +1,6 @@
 # LekkerLabs skills
 
-Agent skills from LekkerLabs consulting work. They work in Claude Code, Codex, GitHub Copilot, Gemini CLI and any agent that supports the open Agent Skills format.
+Agent skills that work in Claude Code, Codex, GitHub Copilot, Gemini CLI and any agent that supports the open Agent Skills format.
 
 ## Skills
 
